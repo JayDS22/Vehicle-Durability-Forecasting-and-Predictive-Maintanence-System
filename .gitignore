@@ -1,0 +1,66 @@
+# Byte-compiled / cached
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Build / packaging artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Notebooks / scratch
+notebooks/scratch/
+*.local.ipynb
+
+# Logs and runtime artifacts
+*.log
+logs/
+*.pid
+mlruns/
+mlartifacts/
+
+# Generated data and trained model binaries
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+models/*.pkl
+models/*.joblib
+
+# Streamlit cache
+.streamlit/secrets.toml
+
+# Environment files
+.env
+.env.local
+
+# Coverage / test
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Local Claude tooling (excluded from VCS)
+.claude/
+CLAUDE.md
+claude.md
+.claude.json
+.aider*
