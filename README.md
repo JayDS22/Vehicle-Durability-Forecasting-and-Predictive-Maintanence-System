@@ -44,15 +44,15 @@ data/raw/                # synthetic warranty + telemetry CSVs
     failures.csv         #   (vehicle, component) events, some censored
     complaints.csv       #   free-text customer complaints + labels
     │
-    ▼
+    
 src/pipelines/etl.sql    # DuckDB ETL -> features + KPIs
     │
-    ▼
+    
 src/durability/          # XGBoost RUL regressor on telemetry features
 src/complaints/          # TF-IDF + calibrated linear SVM
 src/survival/            # lifelines Cox PH per component
     │
-    ▼
+    
 src/reporting/           # Power BI handoff (CSV / Parquet)
 app/app.py               # Streamlit interactive demo
 ```
