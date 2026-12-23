@@ -37,24 +37,21 @@ savings on an 18,500-vehicle fleet exceed **$120 M**.
 
 ## Architecture
 
-```
-data/raw/                # synthetic warranty + telemetry CSVs
-    vehicles.csv         #   one row per VIN, build attributes
-    telemetry.csv        #   daily sensor aggregates
-    failures.csv         #   (vehicle, component) events, some censored
-    complaints.csv       #   free-text customer complaints + labels
-    │
-    ▼
-src/pipelines/etl.sql    # DuckDB ETL -> features + KPIs
-    │
-    ▼
-src/durability/          # XGBoost RUL regressor on telemetry features
-src/complaints/          # TF-IDF + calibrated linear SVM
-src/survival/            # lifelines Cox PH per component
-    │
-    ▼
-src/reporting/           # Power BI handoff (CSV / Parquet)
-app/app.py               # Streamlit interactive demo
+```mermaid
+flowchart TD
+    raw["data/raw/<br/>vehicles.csv (VIN + build attributes)<br/>telemetry.csv (daily sensor aggregates)<br/>failures.csv (component events, some censored)<br/>complaints.csv (free-text + labels)"]
+
+    raw --> etl["src/pipelines/etl.sql<br/>DuckDB ETL -> features + KPIs"]
+
+    etl --> dur["src/durability/<br/>XGBoost RUL regressor on telemetry features"]
+    etl --> cmp["src/complaints/<br/>TF-IDF + calibrated linear SVM"]
+    etl --> surv["src/survival/<br/>lifelines Cox PH per component"]
+
+    dur --> rep["src/reporting/<br/>Power BI handoff (CSV / Parquet)"]
+    cmp --> rep
+    surv --> rep
+
+    rep --> app["app/app.py<br/>Streamlit interactive demo"]
 ```
 
 All three models share the same configuration object
